@@ -1,6 +1,6 @@
-# Contributing to Kentaurus
+# Contributing to Teegarden
 
-Thank you for helping. Kentaurus is licensed under the Apache License 2.0, and
+Thank you for helping. Teegarden is licensed under the Apache License 2.0, and
 contributions are accepted under the same license (inbound = outbound).
 
 ## Developer Certificate of Origin (DCO)
@@ -23,10 +23,10 @@ The name and email must match the commit author. There is no separate agreement 
 | Example and reference designs (schematics, layouts) | Apache-2.0 (LICENSE) |
 | Documentation and website text | CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) |
 
-The Kentaurus name is covered by TRADEMARKS.md, not by these licenses.
+The Teegarden name is covered by TRADEMARKS.md, not by these licenses.
 
 ## Third-party tools
 
-Kentaurus runs tools such as Xschem, ngspice and KLayout as separate programs.
+Teegarden runs tools such as Xschem, ngspice and KLayout as separate programs.
 Do not import GPL-licensed libraries (for example KLayout's Python module) into the
 core package; keep them in a separate process or an optional plugin.
