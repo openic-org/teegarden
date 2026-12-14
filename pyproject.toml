@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "teegarden"
-version = "0.0.1"
+version = "0.0.3"
 description = "Teegarden: open-source analog IC design with git, CI and visual review (placeholder release)."
 readme = "README.md"
 requires-python = ">=3.10"
