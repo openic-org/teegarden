@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "kentaurus"
-version = "0.0.2"
-description = "Kentaurus: open-source analog IC design with git, CI and visual review (placeholder release)."
+name = "teegarden"
+version = "0.0.1"
+description = "Teegarden: open-source analog IC design with git, CI and visual review (placeholder release)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -19,7 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/openic-org/kentaurus"
+Homepage = "https://teegarden.openic.org"
+Repository = "https://github.com/openic-org/teegarden"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/kentaurus"]
+packages = ["src/teegarden"]
