@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design IDE - Dark Canvas Themes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #000;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            padding: 12px 20px;
+            background: #111;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 100;
+            max-width: 100%;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .bg-btn {
+            padding: 4px 10px;
+            border: 1px solid #555;
+            background: transparent;
+            color: #888;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin: 0 2px;
+        }
+
+        .bg-btn:hover {
+            border-color: #777;
+            color: #aaa;
+        }
+
+        .bg-btn.active {
+            color: #fff;
+            border-color: #888;
+            background: #2a2a2a;
+        }
+
+        .theme-switcher {
+            display: grid;
+            grid-template-columns: repeat(7, auto);
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .theme-btn {
+            padding: 6px 12px;
+            border: 1px solid #444;
+            background: transparent;
+            color: #888;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .theme-btn:hover {
+            border-color: #666;
+            color: #bbb;
+        }
+
+        .theme-btn.active {
+            color: #fff;
+            border-color: #666;
+            background: #222;
+        }
+
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* PANEL STYLES */
+        .panel {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 10px 12px;
+            border-bottom: 1px solid #222;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            font-size: 11px;
+        }
+
+        .panel-item {
+            padding: 6px 8px;
+            margin-bottom: 2px;
+            border-radius: 3px;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .panel-item:hover {
+            background: #1a1a1a;
+            color: #bbb;
+        }
+
+        .panel-item.active {
+            background: #1a1a1a;
+            color: #fff;
+            border-left: 2px solid;
+        }
+
+        .left-panel {
+            width: 200px;
+            border-right: 1px solid #222;
+        }
+
+        .right-panel {
+            width: 240px;
+            border-left: 1px solid #222;
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            padding: 8px 12px;
+            background: #0d0d0d;
+            border-bottom: 1px solid #222;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 4px;
+            border-right: 1px solid #333;
+            padding-right: 8px;
+        }
+
+        .tool {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #333;
+            background: transparent;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .tool:hover {
+            border-color: #555;
+            color: #aaa;
+        }
+
+        .tool.active {
+            border-color: #666;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* CANVAS */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .canvas {
+            flex: 1;
+            background: var(--canvas-bg, #000);
+            position: relative;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* THEME DEFINITIONS */
+        .theme-ayu {
+            --primary: #5ccfe6;
+            --secondary: #f28779;
+            --success: #b8cc52;
+            --warning: #ffaa44;
+            --panel-bg: #0a0a0a;
+            --panel-border: #191e2a;
+            --text: #e6e1cf;
+            --text-dim: #626a73;
+        }
+
+        .theme-tokyo-night {
+            --primary: #7aa2f7;
+            --secondary: #f7768e;
+            --success: #9ece6a;
+            --warning: #ff9e64;
+            --panel-bg: #0a0a0a;
+            --panel-border: #16161e;
+            --text: #c0caf5;
+            --text-dim: #565f89;
+        }
+
+        .theme-dracula {
+            --primary: #8be9fd;
+            --secondary: #ff79c6;
+            --success: #f1fa8c;
+            --warning: #bd93f9;
+            --panel-bg: #0a0a0a;
+            --panel-border: #21222c;
+            --text: #f8f8f2;
+            --text-dim: #6272a4;
+        }
+
+        .theme-andromeda {
+            --primary: #00d4ff;
+            --secondary: #ff5a5f;
+            --success: #7ee787;
+            --warning: #ffa657;
+            --panel-bg: #000;
+            --panel-border: #0a0d12;
+            --text: #eff0f5;
+            --text-dim: #616e88;
+        }
+
+        .theme-catppuccin {
+            --primary: #89b4fa;
+            --secondary: #f38ba8;
+            --success: #a6e3a1;
+            --warning: #f9e2af;
+            --panel-bg: #0a0a0a;
+            --panel-border: #181825;
+            --text: #cdd6f4;
+            --text-dim: #6c7086;
+        }
+
+        .theme-deeper-dark {
+            --primary: #64b5f6;
+            --secondary: #ef5350;
+            --success: #81c784;
+            --warning: #ffb74d;
+            --panel-bg: #000;
+            --panel-border: #0a0a0a;
+            --text: #e8e8e8;
+            --text-dim: #5a5a5a;
+        }
+
+        .theme-night-owl {
+            --primary: #ffeb95;
+            --secondary: #c586c0;
+            --success: #7fdbca;
+            --warning: #ff9668;
+            --panel-bg: #0a0e27;
+            --panel-border: #111428;
+            --text: #d6deeb;
+            --text-dim: #637777;
+        }
+
+        .theme-monokai {
+            --primary: #f8f8f0;
+            --secondary: #f92672;
+            --success: #a1efe4;
+            --warning: #e6db74;
+            --panel-bg: #0a0a0a;
+            --panel-border: #221f22;
+            --text: #f8f8f2;
+            --text-dim: #75715e;
+        }
+
+        .theme-purple {
+            --primary: #7c5ced;
+            --secondary: #ff5882;
+            --success: #19f9d8;
+            --warning: #ffae33;
+            --panel-bg: #0d0221;
+            --panel-border: #2d1b4e;
+            --text: #e4dfff;
+            --text-dim: #5a5466;
+        }
+
+        .theme-panda {
+            --primary: #19f9d8;
+            --secondary: #ffb86c;
+            --success: #8ee4af;
+            --warning: #f76e8a;
+            --panel-bg: #0a0e27;
+            --panel-border: #1e1f2c;
+            --text: #e8e8e8;
+            --text-dim: #676c7b;
+        }
+
+        .theme-vscode-dark {
+            --primary: #569cd6;
+            --secondary: #ce9178;
+            --success: #6a9955;
+            --warning: #dcdcaa;
+            --panel-bg: #1e1e1e;
+            --panel-border: #2d2d30;
+            --text: #d4d4d4;
+            --text-dim: #858585;
+        }
+
+        .theme-vscode-modern {
+            --primary: #3b8eea;
+            --secondary: #f48771;
+            --success: #13a10e;
+            --warning: #fcaa27;
+            --panel-bg: #1f1f1f;
+            --panel-border: #2d2d2d;
+            --text: #e0e0e0;
+            --text-dim: #7a7a7a;
+        }
+
+        .theme-github-dark {
+            --primary: #58a6ff;
+            --secondary: #f85149;
+            --success: #3fb950;
+            --warning: #d29922;
+            --panel-bg: #0d1117;
+            --panel-border: #30363d;
+            --text: #c9d1d9;
+            --text-dim: #8b949e;
+        }
+
+        /* Apply theme */
+        .theme-view {
+            background-color: #000;
+        }
+
+        .theme-view .panel {
+            background: var(--panel-bg);
+            border-color: var(--panel-border);
+        }
+
+        .theme-view .panel-header {
+            color: var(--text-dim);
+            border-color: var(--panel-border);
+        }
+
+        .theme-view .panel-item {
+            color: var(--text-dim);
+        }
+
+        .theme-view .panel-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .theme-view .panel-item.active {
+            color: var(--text);
+            border-color: var(--primary);
+        }
+
+        .theme-view .toolbar {
+            background: var(--panel-bg);
+            border-color: var(--panel-border);
+        }
+
+        .theme-view .tool-group {
+            border-color: var(--panel-border);
+        }
+
+        .theme-view .tool {
+            border-color: var(--panel-border);
+            color: var(--text-dim);
+        }
+
+        .theme-view .tool:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .theme-view .tool.active {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* SHAPES ON CANVAS */
+        .shape {
+            position: absolute;
+            border: 2px solid;
+            cursor: move;
+            transition: all 0.1s;
+        }
+
+        .shape:hover {
+            opacity: 0.8;
+        }
+
+        .rect-shape {
+            width: 180px;
+            height: 120px;
+            border-color: var(--primary);
+            background: rgba(92, 207, 230, 0.1);
+        }
+
+        .circle-shape {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border-color: var(--secondary);
+            background: rgba(242, 135, 121, 0.1);
+        }
+
+        .line-shape {
+            width: 200px;
+            height: 2px;
+            border-color: var(--success);
+            border-bottom-color: var(--success);
+        }
+
+        .text-shape {
+            color: var(--warning);
+            font-weight: 600;
+            white-space: nowrap;
+            border-color: transparent;
+            background: transparent;
+            padding: 8px;
+        }
+
+        .theme-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 6px 10px;
+            border-radius: 3px;
+            border: 1px solid var(--primary);
+            z-index: 50;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Color swatches in right panel */
+        .color-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 3px;
+            border: 1px solid var(--panel-border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.15);
+            border-color: var(--primary);
+        }
+
+        .color-label {
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            margin-top: 8px;
+        }
+
+        .layers-item {
+            padding: 6px 8px;
+            margin-bottom: 3px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 11px;
+            cursor: pointer;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .layers-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .layers-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div>
+                <h1>Design IDE - Dark Canvas</h1>
+                <div style="font-size: 11px; color: #888; margin-top: 4px;">Canvas Background: 
+                    <button class="bg-btn" onclick="changeCanvasBg('#1a1a1a')" title="Very Dark Gray">Light Black</button>
+                    <button class="bg-btn" onclick="changeCanvasBg('#1f1f1f')" title="Dark Charcoal">Charcoal</button>
+                    <button class="bg-btn active" onclick="changeCanvasBg('#000000')" title="Pure Black">Pure Black</button>
+                    <button class="bg-btn" onclick="changeCanvasBg('#0f0f0f')" title="Near Black">Near Black</button>
+                    <button class="bg-btn" onclick="changeCanvasBg('#2a2a2a')" title="Dark Gray">Dark Gray</button>
+                </div>
+            </div>
+            <div class="theme-switcher">
+                <button class="theme-btn active" onclick="switchTheme('ayu')">Ayu Dark</button>
+                <button class="theme-btn" onclick="switchTheme('tokyo')">Tokyo Night</button>
+                <button class="theme-btn" onclick="switchTheme('dracula')">Dracula</button>
+                <button class="theme-btn" onclick="switchTheme('andromeda')">Andromeda</button>
+                <button class="theme-btn" onclick="switchTheme('catppuccin')">Catppuccin</button>
+                <button class="theme-btn" onclick="switchTheme('deeper')">Deeper Dark</button>
+                <button class="theme-btn" onclick="switchTheme('night-owl')">Night Owl</button>
+                <button class="theme-btn" onclick="switchTheme('monokai')">Monokai Pro</button>
+                <button class="theme-btn" onclick="switchTheme('purple')">Shades Purple</button>
+                <button class="theme-btn" onclick="switchTheme('panda')">Panda</button>
+                <button class="theme-btn" onclick="switchTheme('vscode-dark')">VS Dark+</button>
+                <button class="theme-btn" onclick="switchTheme('vscode-modern')">VS Modern</button>
+                <button class="theme-btn" onclick="switchTheme('github')">GitHub Dark</button>
+            </div>
+        </div>
+
+        <!-- AYU DARK -->
+        <div id="ayu" class="main theme-view theme-ayu">
+            <!-- LEFT PANEL -->
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <!-- CANVAS AREA -->
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Ayu Dark</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #5ccfe6;"></div>
+                        <div class="color-swatch" style="background: #f28779;"></div>
+                        <div class="color-swatch" style="background: #b8cc52;"></div>
+                        <div class="color-swatch" style="background: #ffaa44;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOKYO NIGHT -->
+        <div id="tokyo" class="main theme-view theme-tokyo-night hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Tokyo Night</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #7aa2f7;"></div>
+                        <div class="color-swatch" style="background: #f7768e;"></div>
+                        <div class="color-swatch" style="background: #9ece6a;"></div>
+                        <div class="color-swatch" style="background: #ff9e64;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRACULA -->
+        <div id="dracula" class="main theme-view theme-dracula hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Dracula</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #8be9fd;"></div>
+                        <div class="color-swatch" style="background: #ff79c6;"></div>
+                        <div class="color-swatch" style="background: #f1fa8c;"></div>
+                        <div class="color-swatch" style="background: #bd93f9;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANDROMEDA -->
+        <div id="andromeda" class="main theme-view theme-andromeda hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Andromeda</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #00d4ff;"></div>
+                        <div class="color-swatch" style="background: #ff5a5f;"></div>
+                        <div class="color-swatch" style="background: #7ee787;"></div>
+                        <div class="color-swatch" style="background: #ffa657;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATPPUCCIN -->
+        <div id="catppuccin" class="main theme-view theme-catppuccin hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Catppuccin</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #89b4fa;"></div>
+                        <div class="color-swatch" style="background: #f38ba8;"></div>
+                        <div class="color-swatch" style="background: #a6e3a1;"></div>
+                        <div class="color-swatch" style="background: #f9e2af;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEEPER DARK -->
+        <div id="deeper" class="main theme-view theme-deeper-dark hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Deeper Dark</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #64b5f6;"></div>
+                        <div class="color-swatch" style="background: #ef5350;"></div>
+                        <div class="color-swatch" style="background: #81c784;"></div>
+                        <div class="color-swatch" style="background: #ffb74d;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NIGHT OWL -->
+        <div id="night-owl" class="main theme-view theme-night-owl hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Night Owl</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #ffeb95;"></div>
+                        <div class="color-swatch" style="background: #c586c0;"></div>
+                        <div class="color-swatch" style="background: #7fdbca;"></div>
+                        <div class="color-swatch" style="background: #ff9668;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MONOKAI PRO -->
+        <div id="monokai" class="main theme-view theme-monokai hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Monokai Pro</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #f8f8f0;"></div>
+                        <div class="color-swatch" style="background: #f92672;"></div>
+                        <div class="color-swatch" style="background: #a1efe4;"></div>
+                        <div class="color-swatch" style="background: #e6db74;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHADES OF PURPLE -->
+        <div id="purple" class="main theme-view theme-purple hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Shades of Purple</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #7c5ced;"></div>
+                        <div class="color-swatch" style="background: #ff5882;"></div>
+                        <div class="color-swatch" style="background: #19f9d8;"></div>
+                        <div class="color-swatch" style="background: #ffae33;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANDA -->
+        <div id="panda" class="main theme-view theme-panda hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">Panda</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #19f9d8;"></div>
+                        <div class="color-swatch" style="background: #ffb86c;"></div>
+                        <div class="color-swatch" style="background: #8ee4af;"></div>
+                        <div class="color-swatch" style="background: #f76e8a;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VS CODE DARK+ -->
+        <div id="vscode-dark" class="main theme-view theme-vscode-dark hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">VS Code Dark+</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #569cd6;"></div>
+                        <div class="color-swatch" style="background: #ce9178;"></div>
+                        <div class="color-swatch" style="background: #6a9955;"></div>
+                        <div class="color-swatch" style="background: #dcdcaa;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VS CODE DARK MODERN -->
+        <div id="vscode-modern" class="main theme-view theme-vscode-modern hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">VS Code Dark Modern</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #3b8eea;"></div>
+                        <div class="color-swatch" style="background: #f48771;"></div>
+                        <div class="color-swatch" style="background: #13a10e;"></div>
+                        <div class="color-swatch" style="background: #fcaa27;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GITHUB DARK -->
+        <div id="github" class="main theme-view theme-github-dark hidden">
+            <div class="panel left-panel">
+                <div class="panel-header">Layers</div>
+                <div class="panel-content">
+                    <div class="layers-item active">Rectangle 1</div>
+                    <div class="layers-item">Circle 2</div>
+                    <div class="layers-item">Line 3</div>
+                    <div class="layers-item">Text 4</div>
+                </div>
+            </div>
+
+            <div class="canvas-area">
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <button class="tool active" title="Select">⬌</button>
+                        <button class="tool" title="Rectangle">▭</button>
+                        <button class="tool" title="Circle">●</button>
+                        <button class="tool" title="Line">─</button>
+                        <button class="tool" title="Text">T</button>
+                    </div>
+                    <div class="tool-group">
+                        <button class="tool" title="Pen">✏</button>
+                        <button class="tool" title="Hand">✋</button>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div class="theme-label">GitHub Dark</div>
+                    <div class="shape rect-shape" style="left: 100px; top: 80px;"></div>
+                    <div class="shape circle-shape" style="right: 120px; top: 120px;"></div>
+                    <div class="shape line-shape" style="left: 150px; bottom: 150px;"></div>
+                    <div class="shape text-shape" style="right: 140px; bottom: 120px;">Design Element</div>
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="panel-header">Design</div>
+                <div class="panel-content">
+                    <div class="color-label">Palette</div>
+                    <div class="color-row">
+                        <div class="color-swatch" style="background: #58a6ff;"></div>
+                        <div class="color-swatch" style="background: #f85149;"></div>
+                        <div class="color-swatch" style="background: #3fb950;"></div>
+                        <div class="color-swatch" style="background: #d29922;"></div>
+                    </div>
+
+                    <div class="color-label" style="margin-top: 16px;">Fill</div>
+                    <div class="panel-item active">Solid</div>
+                    <div class="panel-item">Gradient</div>
+
+                    <div class="color-label">Stroke</div>
+                    <div class="panel-item">2px</div>
+                    <div class="panel-item active">3px</div>
+                    <div class="panel-item">4px</div>
+
+                    <div class="color-label">Opacity</div>
+                    <div class="panel-item">100%</div>
+                    <div class="panel-item active">80%</div>
+                    <div class="panel-item">50%</div>
+                </div>
+            </div>
+        </div>
+
+    <script>
+        function switchTheme(theme) {
+            // Hide all themes
+            document.querySelectorAll('.main').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected theme
+            document.getElementById(theme).classList.remove('hidden');
+
+            // Update button states
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function changeCanvasBg(color) {
+            // Set canvas background color
+            document.documentElement.style.setProperty('--canvas-bg', color);
+
+            // Update button states
+            document.querySelectorAll('.bg-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
