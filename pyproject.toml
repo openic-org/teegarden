@@ -8,8 +8,8 @@ version = "0.0.3"
 description = "Teegarden: open-source analog IC design with git, CI and visual review (placeholder release)."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE"]
 authors = [{ name = "OpenIC LLC" }]
 classifiers = [
   "Development Status :: 1 - Planning",
