@@ -1,7 +1,7 @@
 # Trademark policy
 
-"Teegarden" is a trademark of OpenIC LLC. The Apache License 2.0 covers the code;
-it does not grant rights to the Teegarden name or logo (see section 6 of the license).
+"Teegarden" is a trademark of OpenIC LLC. The licenses in this repository
+cover its code and content; they do not grant rights to the Teegarden name or logo.
 
 You may, without asking:
 - Say that your work uses, works with, or is based on Teegarden.
